@@ -1,0 +1,39 @@
+name: EvaluatePrompt
+description: Evalúa un prompt generado contra una rúbrica simple de calidad.
+template_format: semantic-kernel
+input_variables:
+  - name: prompt
+    description: Prompt final generado por Prompt Coach.
+    is_required: true
+execution_settings:
+  default:
+    temperature: 1
+    max_tokens: 700
+template: |
+  Evalúa el siguiente prompt con una rúbrica de calidad.
+
+  Prompt:
+  {{$prompt}}
+
+  Criterios:
+  - Claridad del objetivo.
+  - Suficiencia del contexto.
+  - Restricciones explícitas.
+  - Tareas accionables.
+  - Formato de salida definido.
+  - Criterios de aceptación verificables.
+  - Ausencia de contradicciones o datos inventados.
+
+  Responde en español:
+
+  ## Puntaje
+  Un número de 1 a 5.
+
+  ## Fortalezas
+  Lista breve.
+
+  ## Mejoras necesarias
+  Lista breve. Si no hay mejoras críticas, dilo explícitamente.
+
+  ## Veredicto
+  Aprobado / Mejorable.

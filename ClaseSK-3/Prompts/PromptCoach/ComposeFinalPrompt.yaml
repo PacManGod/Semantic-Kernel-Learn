@@ -1,0 +1,49 @@
+name: ComposeFinalPrompt
+description: Compone un prompt final a partir de la solicitud, análisis y respuestas adicionales.
+template_format: semantic-kernel
+input_variables:
+  - name: request
+    description: Solicitud original del usuario.
+    is_required: true
+  - name: analysis
+    description: Análisis de la solicitud.
+    is_required: true
+  - name: answers
+    description: Respuestas o contexto adicional entregado por el usuario.
+    is_required: false
+execution_settings:
+  default:
+    temperature: 1
+    max_tokens: 1200
+template: |
+  Eres un redactor experto de prompts técnicos.
+
+  Construye un prompt final, claro y reutilizable, usando únicamente la información disponible.
+
+  Solicitud original:
+  {{$request}}
+
+  Análisis previo:
+  {{$analysis}}
+
+  Respuestas o contexto adicional del usuario:
+  {{$answers}}
+
+  Reglas:
+  - No inventes datos ausentes.
+  - Si falta un dato importante, indícalo como "no especificado" o formula un supuesto explícito.
+  - No resuelvas el problema técnico; crea el prompt para que otro modelo lo resuelva.
+  - Omite secciones vacías o irrelevantes.
+
+  Entrega el resultado con esta estructura cuando aplique:
+
+  # Prompt final
+
+  ## Rol
+  ## Objetivo
+  ## Contexto disponible
+  ## Información de entrada
+  ## Restricciones
+  ## Tareas
+  ## Formato de salida
+  ## Criterios de aceptación
