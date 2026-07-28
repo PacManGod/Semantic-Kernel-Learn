@@ -1,55 +1,39 @@
 # Semantic-Kernel-Learn
-Repositorio de ejemplos y material de estudio para aprender a usar Semantic Kernel.
+Repositorio de ejemplos cortos para aprender a usar **Semantic Kernel** con
+Prompt Coach. Prompt Coach transforma una solicitud poco clara en un prompt
+mejor definido.
+
+## ¿Por dónde empiezo?
+
+1. Lee la [guía de inicio](docs/guia-de-inicio.md).
+2. Ejecuta [ClaseSK-2](ClaseSK-2/README.md) para entender el análisis de una
+   solicitud en un único prompt.
+3. Continúa con [ClaseSK-3](ClaseSK-3/README.md), que divide el trabajo en
+   varias plantillas YAML.
+4. Consulta [knowledge/](knowledge/README.md) cuando quieras profundizar en
+   ingeniería de prompts.
 
 ## Estructura
 
-- `knowledge/`: guías y material de referencia sobre ingeniería de prompts.
-- `ClaseSK-2/`: aplicación de consola **Prompt Coach**, que analiza solicitudes y
-  señala la información necesaria para construir un prompt preciso.
-- `ClaseSK-3/`: evolución de Prompt Coach que organiza el flujo en cuatro
-  funciones de prompt YAML: análisis, preguntas, composición y evaluación.
+- `ClaseSK-2/`: ejemplo inicial. Analiza una solicitud e identifica la
+  información que falta.
+- `ClaseSK-3/`: ejemplo ampliado. Analiza, formula preguntas, compone un
+  prompt final y lo evalúa.
+- `knowledge/`: material de consulta sobre Prompt Coach e ingeniería de
+  prompts.
+- `docs/`: guías prácticas para usar el repositorio.
 
-## Ejecutar los ejemplos de Prompt Coach
+## Inicio rápido
 
-### Requisitos
+Necesitas el SDK de .NET 10 y una clave de API compatible con OpenAI.
 
-- .NET SDK 10.
-- Una clave de API compatible con el conector de OpenAI configurado en el
-  proyecto.
-
-### Configuración
-
-Cada archivo `appsettings.json` contiene el proveedor y el modelo. La clave de
-API se obtiene preferentemente desde la variable de entorno `AI__ApiKey`, para
-evitar guardarla en archivos versionados.
-
-En PowerShell, configúrala para la sesión actual:
+En PowerShell, define la clave solo para la terminal actual:
 
 ```powershell
 $env:AI__ApiKey = "tu-clave-de-api"
-```
-
-También puedes crear un archivo `appsettings.Local.json` dentro de cada clase
-para datos locales; no debe contener secretos que se vayan a confirmar en Git.
-
-### ClaseSK-2
-
-```powershell
-dotnet restore .\ClaseSK-2\ClaseSK-2.csproj
 dotnet run --project .\ClaseSK-2\ClaseSK-2.csproj
 ```
 
-### ClaseSK-3
-
-`ClaseSK-3` carga las plantillas desde `Prompts/PromptCoach` y ejecuta el
-siguiente flujo:
-
-1. Analiza la solicitud inicial.
-2. Genera preguntas de seguimiento.
-3. Compone un prompt final con el contexto adicional proporcionado.
-4. Evalúa el prompt contra una rúbrica de calidad.
-
-```powershell
-dotnet restore .\ClaseSK-3\ClaseSK-3.csproj
-dotnet run --project .\ClaseSK-3\ClaseSK-3.csproj
-```
+No escribas la clave en archivos que vayas a subir a Git. Para más detalles,
+errores frecuentes y ejemplos de interacción, consulta la
+[guía de inicio](docs/guia-de-inicio.md).
