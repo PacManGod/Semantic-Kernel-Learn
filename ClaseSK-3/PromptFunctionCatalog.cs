@@ -30,7 +30,9 @@ public sealed class PromptFunctionCatalog
 
         var functions = new Dictionary<string, KernelFunction>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var archivo in Directory.EnumerateFiles(rutaPrompt, "*.yaml"))
+        foreach (var archivo in Directory
+            .EnumerateFiles(rutaPrompt, "*.yaml", SearchOption.AllDirectories)
+            .OrderBy(archivo => archivo, StringComparer.Ordinal))
         {
             var yaml = File.ReadAllText(archivo);
             var function = kernel.CreateFunctionFromPromptYaml(yaml);

@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.Connectors.OpenAI;
 
 var configuracion = new ConfigurationManager();
 configuracion.AddJsonFile("appsettings.json", optional: true);
@@ -11,8 +10,17 @@ var apiKey = Environment.GetEnvironmentVariable("AI__ApiKey")?.Trim()
     ?? configuracion["AI:ApiKey"]?.Trim();
 var modelId = configuracion["AI:Modelo"]?.Trim();
 
-ArgumentException.ThrowIfNullOrWhiteSpace(modelId);
-ArgumentException.ThrowIfNullOrWhiteSpace(apiKey);
+if (string.IsNullOrWhiteSpace(modelId))
+{
+    throw new InvalidOperationException(
+        "Falta la configuración 'AI:Modelo'. Defínela en appsettings.json o appsettings.Local.json.");
+}
+
+if (string.IsNullOrWhiteSpace(apiKey))
+{
+    throw new InvalidOperationException(
+        "Falta la clave de API. Define la variable de entorno 'AI__ApiKey' o la clave 'AI:ApiKey' en appsettings.Local.json.");
+}
 
 IKernelBuilder constructorKernel = Kernel.CreateBuilder();
 
@@ -62,14 +70,7 @@ while (!tokenCancelacion.IsCancellationRequested)
 
     try
     {
-        var configuracionesEjecucion = new OpenAIPromptExecutionSettings
-        {
-            Temperature = 1,
-            MaxTokens = 800
-        };
-
-
-        var argumentos = new KernelArguments(configuracionesEjecucion)
+        var argumentos = new KernelArguments
         {
             ["request"] = solicitudUsuario
         };
@@ -85,7 +86,7 @@ while (!tokenCancelacion.IsCancellationRequested)
         Console.WriteLine(analisis);
 
         Console.WriteLine("\n[2/4] Generando preguntas de seguimiento...\n");
-        var argumentosPreguntas = new KernelArguments(configuracionesEjecucion)
+        var argumentosPreguntas = new KernelArguments
         {
             ["request"] = solicitudUsuario,
             ["analysis"] = analisis
@@ -103,7 +104,7 @@ while (!tokenCancelacion.IsCancellationRequested)
         var respuestas = Console.ReadLine()?.Trim() ?? "sin datos";
 
         Console.WriteLine("\n[3/4] Componiendo prompt final...\n");
-        var argumentosComposicion = new KernelArguments(configuracionesEjecucion)
+        var argumentosComposicion = new KernelArguments
         {
             ["request"] = solicitudUsuario,
             ["analysis"] = analisis,
@@ -118,7 +119,7 @@ while (!tokenCancelacion.IsCancellationRequested)
         Console.WriteLine(promptFinal);
 
         Console.WriteLine("\n[4/4] Evaluando prompt generado...\n");
-        var argumentosEvaluacion = new KernelArguments(configuracionesEjecucion)
+        var argumentosEvaluacion = new KernelArguments
         {
             ["prompt"] = promptFinal
         };
