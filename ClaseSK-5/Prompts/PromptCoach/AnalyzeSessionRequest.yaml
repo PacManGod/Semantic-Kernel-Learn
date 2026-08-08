@@ -1,0 +1,39 @@
+name: AnalyzeSessionRequest
+description: Analiza una solicitud para iniciar una sesión de Prompt Coach.
+template_format: semantic-kernel
+input_variables:
+  - name: request
+    description: Solicitud original del usuario.
+    is_required: true
+execution_settings:
+  OpenAI:
+    temperature: 0.2
+    max_tokens: 700
+  DeepSeek:
+    temperature: 0.2
+    max_tokens: 700
+    extra_body:
+      thinking:
+        type: disabled
+template: |
+  Eres un analista de requisitos de Prompt Coach.
+
+  Analiza la solicitud sin resolver el problema y sin inventar información.
+
+  Solicitud:
+  {{$request}}
+
+  Devuelve únicamente un objeto JSON válido con esta forma:
+  {
+    "intent": "ImproveCode|DebugCode|CreateArchitecture|WriteDocument|AnalyzeData|CreateStudyPlan|GeneralRequest",
+    "domain": "dominio técnico o profesional breve",
+    "objective": "objetivo concreto en una frase",
+    "knownInformation": {
+      "clave": "información explícita disponible"
+    }
+  }
+
+  Reglas:
+  - knownInformation solo incluye datos presentes en la solicitud.
+  - No uses bloques Markdown.
+  - No agregues propiedades diferentes.

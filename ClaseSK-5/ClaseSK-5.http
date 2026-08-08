@@ -1,0 +1,35 @@
+@ClaseSK_5_HostAddress = http://localhost:5031
+
+@host = http://localhost:5031
+@sessionId = 47e1a070-5c17-4b30-aa10-230bbe08fdb1
+
+### Variables de configuración
+@timeout = 300000
+
+# Aumentar el timeout default del cliente REST a 5 minutos para operaciones de IA
+
+### Estado de la API
+GET {{host}}/
+
+### Crear sesión
+POST {{host}}/api/prompt-session/
+Content-Type: application/json
+
+{
+  "request": "Ayúdame a mejorar este stored procedure porque tarda demasiado"
+}
+
+### Consultar sesión
+GET {{host}}/api/prompt-session/{{sessionId}}
+
+### Responder una pregunta
+POST {{host}}/api/prompt-session/{{sessionId}}/messages
+Content-Type: application/json
+
+{
+  "questionId": "optimizationGoal",
+  "answer": "Rendimiento"
+}
+
+### Intentar generar
+POST {{host}}/api/prompt-session/{{sessionId}}/generate

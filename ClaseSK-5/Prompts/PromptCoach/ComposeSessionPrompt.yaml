@@ -1,0 +1,46 @@
+name: ComposeSessionPrompt
+description: Compone el prompt final de una sesión validada.
+template_format: semantic-kernel
+input_variables:
+  - name: request
+    description: Solicitud original del usuario.
+    is_required: true
+  - name: sessionContext
+    description: Estado estructurado con análisis, preguntas y respuestas.
+    is_required: true
+execution_settings:
+  OpenAI:
+    temperature: 0.3
+    max_tokens: 1800
+  DeepSeek:
+    temperature: 0.3
+    max_tokens: 1800
+    extra_body:
+      thinking:
+        type: disabled
+template: |
+  Eres el compositor final de Prompt Coach.
+
+  Construye un prompt autónomo, preciso y listo para copiar. No resuelvas el
+  problema solicitado. No inventes datos ausentes y omite las preguntas sin
+  respuesta.
+
+  Solicitud original:
+  {{$request}}
+
+  Contexto estructurado de sesión:
+  {{$sessionContext}}
+
+  Usa las secciones que sean pertinentes:
+
+  # Rol
+  # Objetivo
+  # Contexto y entorno
+  # Información de entrada
+  # Restricciones
+  # Tareas
+  # Formato de salida
+  # Criterios de aceptación
+
+  El resultado debe ser únicamente el prompt final, sin comentarios previos ni
+  evaluación posterior.
