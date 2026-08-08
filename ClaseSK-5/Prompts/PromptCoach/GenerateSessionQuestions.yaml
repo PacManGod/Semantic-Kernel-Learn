@@ -1,0 +1,51 @@
+name: GenerateSessionQuestions
+description: Propone preguntas para completar una sesión de Prompt Coach.
+template_format: semantic-kernel
+input_variables:
+  - name: request
+    description: Solicitud original.
+    is_required: true
+  - name: analysis
+    description: Análisis estructurado de la solicitud.
+    is_required: true
+execution_settings:
+  OpenAI:
+    temperature: 0.3
+    max_tokens: 1000
+  DeepSeek:
+    temperature: 0.3
+    max_tokens: 1000
+    extra_body:
+      thinking:
+        type: disabled
+template: |
+  Eres un analista de requisitos de Prompt Coach.
+
+  Solicitud original:
+  {{$request}}
+
+  Análisis:
+  {{$analysis}}
+
+  Propón únicamente preguntas cuya respuesta cambie materialmente el prompt final.
+  No preguntes información que ya esté presente.
+  Prioriza objetivo, artefacto de entrada, entorno, problema observado,
+  restricciones y formato de salida.
+
+  Devuelve únicamente JSON válido:
+  {
+    "questions": [
+      {
+        "key": "identificadorEstableEnCamelCase",
+        "text": "pregunta clara en español",
+        "required": true,
+        "priority": 1
+      }
+    ]
+  }
+
+  Reglas:
+  - Máximo 8 propuestas; el backend aplicará el límite final.
+  - Una necesidad de información por pregunta.
+  - priority 1 es la más importante.
+  - No uses Markdown.
