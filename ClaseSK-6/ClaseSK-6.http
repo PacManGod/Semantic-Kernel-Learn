@@ -1,0 +1,22 @@
+@host = http://localhost:5120
+
+### Estado de la aplicación
+GET {{host}}/
+
+### Reindexar documentos
+POST {{host}}/api/knowledge/reindex
+
+### Búsqueda semántica sobre SQL Server
+GET {{host}}/api/knowledge/search?query=qu%C3%A9%20datos%20necesito%20para%20mejorar%20el%20rendimiento%20de%20un%20procedimiento%20almacenado&top=3
+
+### Búsqueda semántica sobre formato de respuesta
+GET {{host}}/api/knowledge/search?query=c%C3%B3mo%20especifico%20la%20forma%20en%20que%20quiero%20recibir%20la%20respuesta&top=3
+
+### Componer un prompt con conocimiento recuperado
+POST {{host}}/api/prompt-coach/compose
+Content-Type: application/json
+
+{
+  "request": "Ayúdame a mejorar el rendimiento de este stored procedure",
+  "sessionContext": "Motor: SQL Server 2022. Tarda 18 segundos. No se pueden crear tablas nuevas. Se pueden modificar índices."
+}
